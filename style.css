@@ -1,0 +1,220 @@
+/* 1. FUENTES */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+/* 2. CONFIGURACIÓN DEL CUERPO */
+body {
+    margin: 0;
+    padding: 20px 0; /* Agregamos espacio arriba y abajo para que no se pegue */
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* CAMBIO IMPORTANTE: Permitir bajar si la tarjeta es muy larga */
+    overflow-y: auto; 
+
+    /* FUSIÓN DE FONDOS */
+    background-image:
+        url('lirio-arriba.png'), 
+        url('lirio-abajo.png'),
+        linear-gradient(to bottom, #ffeefa, #f8cce0);
+
+    background-repeat: no-repeat, no-repeat, no-repeat;
+    background-position: -20px -20px, right -20px bottom -20px, center;
+    background-size: 280px auto, 280px auto, cover;
+}
+
+/* 3. ANIMACIÓN DE ESTRELLAS */
+@keyframes parpadeo {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 0.2; }
+}
+
+#estrellas-1 {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    background-image: radial-gradient(white 2.5px, transparent 2.5px);
+    background-size: 55px 55px;
+    animation: parpadeo 4s infinite ease-in-out;
+    opacity: 0.8;
+}
+
+#estrellas-2 {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    background-image: radial-gradient(rgba(255,255,255,0.9) 4px, transparent 4px);
+    background-size: 80px 80px;
+    background-position: 40px 40px;
+    animation: parpadeo 5s infinite ease-in-out reverse;
+}
+
+/* 4. TARJETA CENTRAL */
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0 10px 40px rgba(233, 30, 99, 0.15);
+    text-align: center;
+    max-width: 380px;
+    width: 85%;
+    position: relative;
+    z-index: 10;
+    border: 2px solid #fce4ec;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.oculto-al-inicio {
+    display: none;
+    opacity: 0;
+    transform: scale(0.9);
+}
+
+.mostrar-card {
+    display: block;
+    animation: aparecer 0.8s ease-out forwards;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(30px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 5. IMÁGENES */
+.foto-principal {
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+    border: 4px solid #f8bbd0;
+    margin-bottom: 20px;
+    object-fit: contain; 
+    background: white;
+    display: block;
+}
+
+.foto-reaccion {
+    width: 100%;
+    height: auto;
+    max-height: 250px;
+    border-radius: 15px;
+    border: 4px solid #f8bbd0;
+    margin-bottom: 20px;
+    object-fit: contain;
+    background: white;
+}
+
+/* 6. TEXTOS Y BOTONES GENERALES */
+.titulo {
+    color: #880e4f;
+    margin-bottom: 10px;
+    font-size: 1.8em;
+    font-weight: 700;
+}
+
+.texto-disculpa {
+    color: #546e7a;
+    margin-bottom: 25px;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+.boton-razones, .boton-respuesta {
+    background: linear-gradient(45deg, #ec407a, #ab47bc);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(236, 64, 122, 0.3);
+    transition: transform 0.2s;
+    display: block;
+    margin-top: 15px;
+}
+
+.boton-razones:hover, .boton-respuesta:hover {
+    transform: scale(1.03);
+}
+
+.oculto {
+    display: none;
+    margin-top: 20px;
+    background: #fce4ec;
+    padding: 15px;
+    border-radius: 15px;
+    color: #880e4f;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.oculto p { margin: 8px 0; }
+
+/* 7. JUEGO SÍ/NO */
+.contenedor-botones {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    align-items: center;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+#btn-si, #btn-no {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#btn-si {
+    background-color: #4CAF50;
+    color: white;
+    box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+}
+
+#btn-no {
+    background-color: #f44336;
+    color: white;
+    box-shadow: 0 5px 15px rgba(244, 67, 54, 0.3);
+}
+
+/* 8. BOTÓN WHATSAPP (Ahora está fuera del media query, visible para todos) */
+.boton-whatsapp {
+    display: block;
+    width: 100%;
+    background-color: #25D366;
+    color: white;
+    text-decoration: none;
+    padding: 15px 20px;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1rem;
+    margin-top: 20px;
+    box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-align: center;
+    box-sizing: border-box; 
+}
+
+.boton-whatsapp:hover {
+    transform: scale(1.03);
+    background-color: #1ebe57;
+    box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+}
+
+/* 9. RESPONSIVE */
+@media (max-width: 600px) {
+    body {
+        background-size: 160px auto, 160px auto, cover;
+        background-position: -15px -15px, right -15px bottom -15px, center;
+    }
+}

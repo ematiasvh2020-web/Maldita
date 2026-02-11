@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Almendra</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="estrellas-1"></div>
+    <div id="estrellas-2"></div>
+
+    <div class="card" id="card-inicial">
+        <img src="foto.jpg" alt="Nosotros" class="foto-principal">
+        <h1 class="titulo">¿Me perdonas? 😔</h1>
+        
+        <p class="texto-disculpa">
+            Querida Almendra, quiero que me perdones por lo que te dije. Tú sabes que no te lo digo en serio y que pocas veces te hago este tipo de "bromas", pero nunca es con la intención de ofenderte.
+            <br><br>
+            Solo que a veces se me olvida que eres una digna, respetable, memorable, espectacular, talentosa e inteligente mujer. Lo siento.
+            <br><br>
+            Quiero que me perdones, y si no quieres, me conformo con que me disculpes.
+        </p>
+
+        <button class="boton-razones" onclick="mostrarRazones()">
+            ¿Por qué deberías perdonarme?
+        </button>
+
+        <div id="razones-ocultas" class="oculto">
+            <p>1. Porque te hago reír (a veces) 🤡</p>
+            <p>2. Porque rajamos de todo y de todos 🗣️</p>
+            <p>3. Porque me caes bien ✨</p>
+            <p>4. Nos falta ver True Beauty y más 🇰🇷</p>
+            
+            <button class="boton-respuesta" onclick="irAPregunta()">
+                Ver la pregunta final 👉
+            </button>
+        </div>
+    </div>
+
+    <div class="card oculto-al-inicio" id="card-pregunta">
+        <h1 class="titulo">Entonces... ¿Me perdonas?</h1>
+        
+        <img src="1.jpg" id="imagen-triste" class="foto-reaccion">
+        
+        <div class="contenedor-botones">
+            <button id="btn-si" onclick="finalizar()">SÍ 🤎</button>
+            <button id="btn-no" onclick="presionarNo()">No 😠</button>
+        </div>
+    </div>
+
+    <div class="card oculto-al-inicio" id="card-final">
+        <h1 class="titulo">¡GRACIAAAAS!</h1>
+        
+        <img src="final-feliz.jpg" class="foto-reaccion">
+        
+        <h2 class="titulo"></h2>
+        <p class="texto-disculpa">Sabía que me querías.</p>
+
+        <a href="https://wa.me/51910511676?text=Ya%20te%20perdoné,%20perra%20" class="boton-whatsapp" target="_blank">
+            Avisame peeeee
+        </a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
